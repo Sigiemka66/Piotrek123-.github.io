@@ -4,325 +4,377 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>skalmi | Developer Portfolio</title>
-<meta name="description" content="Portfolio skalmi - Minecraft Plugin Developer">
+<title>skalmi — Minecraft Developer</title>
+<meta name="description" content="Portfolio skalmi. Projekty i pluginy Minecraft.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #080b10;
-  --panel: #101620;
-  --border: #202a37;
-  --text: #f3f6fb;
-  --muted: #8c99aa;
-  --accent: #55e6a5;
+  --bg:#0d0e0e;
+  --surface:#141616;
+  --border:#292d2b;
+  --white:#ededeb;
+  --muted:#858b86;
+  --green:#b7ef72;
 }
-
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
   background:var(--bg);
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  overflow-x:hidden;
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
 }
-a { color:inherit; text-decoration:none; }
+a {color:inherit;text-decoration:none}
+.container {width:min(1080px,88%);margin:auto}
 
 nav {
-  position:fixed;
-  top:0; width:100%;
+  height:76px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  position:sticky;
+  top:0;
+  background:rgba(13,14,14,.94);
+  backdrop-filter:blur(12px);
   z-index:10;
+}
+.nav-inner {display:flex;justify-content:space-between;align-items:center}
+.logo {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-1px;
+}
+.logo span {color:var(--green)}
+.nav-links {display:flex;gap:29px;font-size:13px;color:var(--muted)}
+.nav-links a:hover {color:var(--green)}
+.github {
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:10px 15px;
+  font-size:12px;
+}
+.github:hover {border-color:var(--green)}
+
+.hero {padding:125px 0 110px}
+.eyebrow {
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.dot {
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+}
+.hero h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(48px,8vw,82px);
+  line-height:1.04;
+  letter-spacing:-5px;
+  max-width:800px;
+  margin-top:27px;
+  font-weight:600;
+}
+.hero h1 span {color:var(--green)}
+.hero-description {
+  max-width:540px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+  margin-top:27px;
+}
+.hero-actions {display:flex;gap:12px;margin-top:35px;flex-wrap:wrap}
+.button {
+  padding:13px 19px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.button-main {background:var(--green);color:#11160c}
+.button-outline {border:1px solid var(--border)}
+.button:hover {transform:translateY(-3px)}
+
+.line {height:1px;background:var(--border)}
+.section {padding:85px 0}
+.section-heading {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:20px 9%;
-  background:rgba(8,11,16,.85);
-  backdrop-filter:blur(15px);
+  margin-bottom:35px;
+}
+.section-number {color:var(--green);font-size:11px;letter-spacing:2px}
+.section-title {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:32px;
+  font-weight:600;
+  letter-spacing:-1px;
+  margin-top:9px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:70px;
+}
+.about-text {color:var(--muted);font-size:14px;line-height:2}
+.about-text strong {color:var(--white);font-weight:600}
+.about-info {border-top:1px solid var(--border)}
+.info-row {
+  display:flex;justify-content:space-between;
+  padding:16px 0;
   border-bottom:1px solid var(--border);
-}
-.logo { font-size:23px; font-weight:900; }
-.logo span { color:var(--accent); }
-.nav-links { display:flex; gap:30px; color:var(--muted); font-size:13px; }
-.nav-links a:hover { color:var(--accent); }
-
-.hero {
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:130px 12% 80px;
-  position:relative;
-  overflow:hidden;
-}
-.glow {
-  position:absolute;
-  width:500px; height:500px;
-  background:var(--accent);
-  opacity:.08;
-  filter:blur(150px);
-  border-radius:50%;
-  right:-100px; top:100px;
-  pointer-events:none;
-}
-.tag {
-  color:var(--accent);
-  font-size:13px;
-  letter-spacing:3px;
-  margin-bottom:25px;
-}
-.hero h1 {
-  font-size:clamp(48px,8vw,95px);
-  font-weight:900;
-  line-height:1.05;
-  letter-spacing:-5px;
-}
-.hero h1 span { color:var(--accent); }
-.hero p {
-  color:var(--muted);
-  max-width:550px;
-  line-height:1.9;
-  margin-top:28px;
-  font-size:15px;
-}
-.buttons { display:flex; gap:15px; margin-top:35px; flex-wrap:wrap; }
-.btn {
-  padding:15px 25px;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s;
-}
-.primary { background:var(--accent); color:#07130d; }
-.secondary { border:1px solid var(--border); }
-.btn:hover { transform:translateY(-4px); }
-
-section { padding:100px 12%; }
-.section-tag { color:var(--accent); font-size:12px; letter-spacing:3px; }
-.section-title { font-size:36px; margin:15px 0 40px; }
-
-.about {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:60px;
-}
-.about p { color:var(--muted); line-height:2; font-size:14px; }
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
-}
-.stat {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:25px;
-  border-radius:12px;
-}
-.stat h3 { color:var(--accent); font-size:28px; }
-.stat p { margin-top:8px; font-size:12px; }
-
-.projects {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-.project {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:30px;
-  transition:.3s;
-}
-.project:hover {
-  border-color:var(--accent);
-  transform:translateY(-6px);
-}
-.project-icon { font-size:27px; margin-bottom:25px; }
-.project h3 { font-size:21px; margin-bottom:12px; }
-.project p { color:var(--muted); font-size:13px; line-height:1.8; }
-.tech { display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; }
-.tech span {
-  color:var(--accent);
-  background:#55e6a510;
-  padding:7px 10px;
-  border-radius:5px;
-  font-size:10px;
-}
-
-.skills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.skill {
-  padding:17px 23px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:8px;
-  font-size:13px;
-  transition:.2s;
-}
-.skill:hover { border-color:var(--accent); color:var(--accent); }
-
-.contact {
-  text-align:center;
-  background:linear-gradient(180deg,var(--bg),#101d19);
-}
-.contact h2 { font-size:clamp(30px,5vw,55px); margin:20px 0; }
-.contact p { color:var(--muted); margin-bottom:30px; }
-
-footer {
-  padding:30px 12%;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
   font-size:12px;
 }
+.info-row span:first-child {color:var(--muted)}
+.info-row span:last-child {color:var(--white)}
 
-.reveal { animation:appear .9s ease both; }
-@keyframes appear {
-  from { opacity:0; transform:translateY(25px); }
-  to { opacity:1; transform:translateY(0); }
+.project-card {
+  display:block;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:30px;
+  transition:.25s;
+}
+.project-card:hover {
+  border-color:var(--green);
+  transform:translateY(-4px);
+}
+.project-top {
+  display:flex;justify-content:space-between;
+  align-items:center;
+}
+.project-type {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:700;
+}
+.project-arrow {font-size:22px;color:var(--muted)}
+.project-card h3 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:27px;
+  margin-top:35px;
+}
+.project-card p {
+  color:var(--muted);
+  max-width:600px;
+  line-height:1.8;
+  font-size:13px;
+  margin-top:12px;
+}
+.project-bottom {
+  display:flex;justify-content:space-between;
+  align-items:center;
+  margin-top:30px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+.tags {display:flex;gap:8px;flex-wrap:wrap}
+.tags span {
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:10px;
+  padding:7px 10px;
+  border-radius:4px;
+}
+.project-link {color:var(--green);font-size:11px;font-weight:700}
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.skill {
+  padding:20px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:6px;
+}
+.skill-name {font-size:13px;font-weight:600}
+.skill-type {font-size:10px;color:var(--muted);margin-top:7px}
+
+.contact-box {
+  border:1px solid var(--border);
+  background:var(--surface);
+  padding:45px;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+.contact-box h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:30px;
+  letter-spacing:-1px;
+}
+.contact-box p {color:var(--muted);font-size:13px;margin-top:10px}
+
+footer {
+  padding:27px 0;
+  margin-top:80px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
 }
 
 @media(max-width:700px) {
-  nav { padding:18px 6%; }
-  .nav-links { gap:12px; font-size:11px; }
-  .hero { padding:130px 7% 80px; }
-  .hero h1 { letter-spacing:-2px; }
-  section { padding:75px 7%; }
-  .about,.projects { grid-template-columns:1fr; }
-  footer { padding:25px 7%; flex-direction:column; gap:12px; }
+  .nav-links {gap:13px;font-size:11px}
+  .github {display:none}
+  .hero {padding:95px 0 80px}
+  .hero h1 {letter-spacing:-2px}
+  .about-grid {grid-template-columns:1fr;gap:30px}
+  .skills-grid {grid-template-columns:repeat(2,1fr)}
+  .contact-box {flex-direction:column;align-items:flex-start;padding:27px}
+  .section {padding:65px 0}
+  footer {gap:12px;flex-direction:column}
+  .project-bottom {align-items:flex-start;gap:15px;flex-direction:column}
 }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="#" class="logo">skalmi<span>.</span></a>
+ <div class="container nav-inner">
+  <a class="logo" href="#">skalmi<span>.</span></a>
   <div class="nav-links">
-    <a href="#about">O mnie</a>
-    <a href="#projects">Projekty</a>
-    <a href="#skills">Umiejętności</a>
-    <a href="#contact">Kontakt</a>
+   <a href="#about">O mnie</a>
+   <a href="#projects">Projekty</a>
+   <a href="#skills">Technologie</a>
+   <a href="#contact">Kontakt</a>
   </div>
+  <a class="github" href="https://github.com/Sigiemka66" target="_blank">GitHub ↗</a>
+ </div>
 </nav>
 
-<header class="hero">
-  <div class="glow"></div>
-  <div class="reveal">
-    <div class="tag">MINECRAFT PLUGIN DEVELOPER</div>
-    <h1>Building<br>something <span>great.</span></h1>
-    <p>
-      Cześć! Jestem skalmi. Zajmuję się tworzeniem pluginów
-      Minecraft, rozwijaniem projektów oraz konfiguracją serwerów.
-      Moim celem jest tworzenie rozwiązań, które robią różnicę.
-    </p>
-    <div class="buttons">
-      <a href="#projects" class="btn primary">Zobacz projekty ↗</a>
-      <a href="#contact" class="btn secondary">Kontakt</a>
+<main>
+ <header class="container hero">
+  <div class="eyebrow"><span class="dot"></span> MINECRAFT PLUGIN DEVELOPER</div>
+  <h1>Tworzę własne<br>rozwiązania dla <span>Minecraft.</span></h1>
+  <p class="hero-description">
+   Nazywam się skalmi. Zajmuję się tworzeniem pluginów
+   Minecraft w Javie. Lubię rozwijać własne pomysły,
+   testować nowe rozwiązania i budować rzeczy od podstaw.
+  </p>
+  <div class="hero-actions">
+   <a href="#projects" class="button button-main">Zobacz moje projekty ↗</a>
+   <a href="https://github.com/Sigiemka66" target="_blank" class="button button-outline">Mój GitHub</a>
+  </div>
+ </header>
+
+ <div class="line"></div>
+
+ <section class="container section" id="about">
+  <div class="section-heading">
+   <div>
+    <div class="section-number">01 — INFORMACJE</div>
+    <h2 class="section-title">Kilka słów o mnie.</h2>
+   </div>
+  </div>
+  <div class="about-grid">
+   <p class="about-text">
+    Interesuję się programowaniem i tworzeniem rozwiązań
+    dla serwerów Minecraft. Najwięcej czasu poświęcam
+    <strong>Javie oraz tworzeniu własnych pluginów.</strong>
+    <br><br>
+    Zależy mi na tym, żeby każdy kolejny projekt był lepszy
+    od poprzedniego. Stawiam na praktykę, rozwój i naukę
+    poprzez realizowanie własnych pomysłów.
+   </p>
+   <div class="about-info">
+    <div class="info-row"><span>Nick</span><span>skalmi</span></div>
+    <div class="info-row"><span>Specjalizacja</span><span>Minecraft</span></div>
+    <div class="info-row"><span>Język</span><span>Java</span></div>
+    <div class="info-row"><span>Platforma</span><span>Paper / Spigot</span></div>
+   </div>
+  </div>
+ </section>
+
+ <div class="line"></div>
+
+ <section class="container section" id="projects">
+  <div class="section-heading">
+   <div>
+    <div class="section-number">02 — REALIZACJE</div>
+    <h2 class="section-title">Wybrane projekty.</h2>
+   </div>
+  </div>
+
+  <a class="project-card"
+     href="https://github.com/Sigiemka66/Piotrek123-.github.io/blob/main/KayoBoard.zip"
+     target="_blank">
+   <div class="project-top">
+    <span class="project-type">PLUGIN MINECRAFT / JAVA</span>
+    <span class="project-arrow">↗</span>
+   </div>
+   <h3>Papier, Kamień, Nożyce</h3>
+   <p>
+    Autorski plugin Minecraft oparty na grze
+    Papier, Kamień, Nożyce. Projekt wykonany w Javie.
+    Kliknij, aby przejść do pliku pluginu w moim repozytorium.
+   </p>
+   <div class="project-bottom">
+    <div class="tags">
+     <span>JAVA</span>
+     <span>MINECRAFT</span>
+     <span>PLUGIN</span>
     </div>
+    <span class="project-link">ZOBACZ PROJEKT ↗</span>
+   </div>
+  </a>
+ </section>
+
+ <div class="line"></div>
+
+ <section class="container section" id="skills">
+  <div class="section-heading">
+   <div>
+    <div class="section-number">03 — NARZĘDZIA</div>
+    <h2 class="section-title">Technologie.</h2>
+   </div>
   </div>
-</header>
-
-<section id="about">
-  <div class="section-tag">01 / O MNIE</div>
-  <h2 class="section-title">Kim jestem?</h2>
-  <div class="about">
-    <p>
-      Jestem początkującym developerem, który rozwija swoje
-      umiejętności programistyczne. Najbardziej interesuje mnie
-      ekosystem Minecraft, tworzenie autorskich pluginów oraz
-      rozbudowywanie istniejących systemów.
-      <br><br>
-      Stawiam na rozwój, praktykę i ciągłe zdobywanie doświadczenia.
-      Każdy projekt to dla mnie kolejna okazja do nauki.
-    </p>
-    <div class="stats">
-      <div class="stat"><h3>Java</h3><p>Główny język</p></div>
-      <div class="stat"><h3>MC</h3><p>Ekosystem Minecraft</p></div>
-      <div class="stat"><h3>Custom</h3><p>Autorskie rozwiązania</p></div>
-      <div class="stat"><h3>24/7</h3><p>Rozwój i nauka</p></div>
-    </div>
+  <div class="skills-grid">
+   <div class="skill"><div class="skill-name">Java</div><div class="skill-type">Programowanie</div></div>
+   <div class="skill"><div class="skill-name">Paper API</div><div class="skill-type">Minecraft</div></div>
+   <div class="skill"><div class="skill-name">Spigot</div><div class="skill-type">Minecraft</div></div>
+   <div class="skill"><div class="skill-name">Gradle</div><div class="skill-type">Build system</div></div>
+   <div class="skill"><div class="skill-name">HTML</div><div class="skill-type">Web development</div></div>
+   <div class="skill"><div class="skill-name">CSS</div><div class="skill-type">Web development</div></div>
+   <div class="skill"><div class="skill-name">JavaScript</div><div class="skill-type">Web development</div></div>
+   <div class="skill"><div class="skill-name">GitHub</div><div class="skill-type">Version control</div></div>
   </div>
-</section>
+ </section>
 
-<section id="projects">
-  <div class="section-tag">02 / PORTFOLIO</div>
-  <h2 class="section-title">Moje projekty.</h2>
-  <div class="projects">
+ <div class="line"></div>
 
-    <article class="project">
-      <div class="project-icon">⚔️</div>
-      <h3>KayoBoard</h3>
-      <p>
-        Autorski projekt pluginu Minecraft.
-        Rozwijany z myślą o rozbudowanych możliwościach serwerowych.
-      </p>
-      <div class="tech">
-        <span>JAVA</span><span>MINECRAFT</span><span>PLUGIN</span>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-icon">🛡️</div>
-      <h3>AntyLogout</h3>
-      <p>
-        Plugin systemu walki, który zabezpiecza rozgrywkę
-        przed nieuczciwym wylogowaniem podczas PvP.
-      </p>
-      <div class="tech">
-        <span>JAVA</span><span>PAPER API</span>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-icon">🌐</div>
-      <h3>2137MC</h3>
-      <p>
-        Projekt serwera Minecraft obejmujący konfigurację,
-        autorskie rozwiązania i rozwój rozgrywki.
-      </p>
-      <div class="tech">
-        <span>MINECRAFT</span><span>SERVER</span>
-      </div>
-    </article>
-
+ <section class="container section" id="contact">
+  <div class="contact-box">
+   <div>
+    <div class="section-number">04 — KONTAKT</div>
+    <h2>Porozmawiajmy o projekcie.</h2>
+    <p>Znajdziesz mnie na GitHubie.</p>
+   </div>
+   <a href="https://github.com/Sigiemka66" target="_blank" class="button button-main">GitHub ↗</a>
   </div>
-</section>
+ </section>
+</main>
 
-<section id="skills">
-  <div class="section-tag">03 / TECHNOLOGIE</div>
-  <h2 class="section-title">Czego używam?</h2>
-  <div class="skills">
-    <div class="skill">☕ Java</div>
-    <div class="skill">Minecraft Paper API</div>
-    <div class="skill">Spigot</div>
-    <div class="skill">Gradle</div>
-    <div class="skill">HTML</div>
-    <div class="skill">CSS</div>
-    <div class="skill">JavaScript</div>
-    <div class="skill">Lua</div>
-    <div class="skill">GitHub</div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="section-tag">04 / KONTAKT</div>
-  <h2>Masz projekt?<br><span style="color:var(--accent)">Porozmawiajmy.</span></h2>
-  <p>Jestem otwarty na nowe projekty i możliwości współpracy.</p>
-  <div class="buttons" style="justify-content:center">
-    <a href="https://github.com/Sigiemka66" class="btn primary" target="_blank">GitHub ↗</a>
-    <a href="https://discord.com/" class="btn secondary" target="_blank">Discord ↗</a>
-  </div>
-</section>
-
-<footer>
-  <span>© 2026 skalmi. Wszystkie prawa zastrzeżone.</span>
-  <span>Designed & developed by skalmi.</span>
+<footer class="container">
+ <span>© 2026 skalmi</span>
+ <span>Minecraft Plugin Development</span>
 </footer>
 
 </body>
 </html>
-
